@@ -42,7 +42,7 @@ const ProductCard = ({ product, onAddToCart, index }) => {
       
       <div className="card-body d-flex flex-column">
         <h5 className="card-title text-white mb-2">{product.name}</h5>
-        <p className="card-text text-muted small mb-3 product-description-text" style={{ height: '48px', overflow: 'hidden' }}> 
+        <p className="card-text text-white small mb-3 product-description-text" style={{ height: '48px', overflow: 'hidden' }}> 
           {product.description}
         </p>
         

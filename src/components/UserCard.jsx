@@ -9,9 +9,7 @@ const UserCard = ({ user }) => {
     >
       <div className="card-body p-4 d-flex flex-column align-items-center text-center">
         
-        {/* ส่วนที่จัดการรูปโปรไฟล์ / ไอคอน */}
         <div 
-          // เปลี่ยนตรงนี้: ลบ p-3 ออกไป
           className="rounded-circle mb-3" 
           style={{ 
             backgroundColor: '#1a1a2e', 

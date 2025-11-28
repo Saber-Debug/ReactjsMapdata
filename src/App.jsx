@@ -1,70 +1,38 @@
-import React, { useState, useEffect } from "react";
-import { ShoppingCart, ShoppingBag, User, Award, Mail } from "lucide-react";
+import React, { useState } from "react";
+import { ShoppingCart, ShoppingBag } from "lucide-react";
 import UserCard from "./components/UserCard.jsx";
 import "./App.css";
 
 const ProductCard = ({ product, onAddToCart, index }) => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, index * 100);
-    return () => clearTimeout(timer);
-  }, [index]);
-
   return (
-    <div
-      className={`card bg-dark border-secondary h-100 shadow-lg product-card ${
-        isVisible ? "visible" : ""
-      }`}
-      style={{
-        borderRadius: "1rem",
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(30px)",
-        transition: "all 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-      }}
-    >
-      <div
-        className="position-relative overflow-hidden"
-        style={{ borderRadius: "1rem 1rem 0 0" }}
-      >
+    <div className="card bg-dark border-secondary h-100 shadow-lg" style={{ borderRadius: "1rem" }}>
+      <div className="position-relative overflow-hidden" style={{ borderRadius: "1rem 1rem 0 0" }}>
         <img
           src={product.image}
           alt={product.name}
-          className="card-img-top product-image"
-          style={{
-            height: "200px",
-            objectFit: "cover",
-            transition: "transform 0.5s ease",
-          }}
+          className="card-img-top"
+          style={{ height: "150px", objectFit: "cover" }}
         />
-        <span
-          className="position-absolute top-0 start-0 m-3 badge bg-secondary text-light product-tag"
-          style={{ borderRadius: "1rem" }}
-        >
+        <span className="position-absolute top-0 start-0 m-2 badge bg-secondary text-light" style={{ borderRadius: "1rem" }}>
           {product.tag}
         </span>
       </div>
 
       <div className="card-body d-flex flex-column">
         <h5 className="card-title text-white mb-2">{product.name}</h5>
-        <p
-          className="card-text text-white small mb-3 product-description-text"
-          style={{ height: "48px", overflow: "hidden" }}
-        >
+        <p className="card-text text-white small mb-3" style={{ height: "30px", overflow: "hidden" }}>
           {product.description}
         </p>
 
         <div className="mt-auto d-flex justify-content-between align-items-center">
-          <span className="text-primary fs-4 fw-bold price-tag">
+          <span className="text-primary fs-5 fw-bold">
             ฿{product.price.toLocaleString()}
           </span>
           <button
             onClick={() => onAddToCart(product)}
-            className="btn btn-primary d-flex align-items-center gap-2 add-to-cart-btn"
+            className="btn btn-primary d-flex align-items-center gap-2"
           >
-            <ShoppingCart size={18} /> Add
+            <ShoppingCart size={16} /> Add
           </button>
         </div>
       </div>
@@ -77,11 +45,6 @@ const App = () => {
   const [cart, setCart] = useState([]);
   const [showNotification, setShowNotification] = useState(false);
   const [lastAddedProduct, setLastAddedProduct] = useState(null);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(false);
-
-  useEffect(() => {
-    setIsHeaderVisible(true);
-  }, []);
 
   const categories = ["All", "Protein", "Energy", "Recovery", "Vitamins"];
 
@@ -314,58 +277,32 @@ const App = () => {
       />
 
       <div className="min-vh-100 bg-dark text-light app-container">
-        <div className="container-fluid py-5" style={{ maxWidth: "1400px" }}>
-          <div
-            className="text-center mb-5"
-            style={{
-              opacity: isHeaderVisible ? 1 : 0,
-              transform: isHeaderVisible
-                ? "translateY(0)"
-                : "translateY(-30px)",
-              transition: "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
-          >
+        <div className="container-fluid py-5" style={{ maxWidth: "1200px" }}>
+          <div className="text-center mb-5">
             <div className="d-flex justify-content-center align-items-center gap-3 mb-3">
-              <ShoppingBag className="text-primary header-icon" size={48} />
-              <h1 className="display-3 fw-bold text-primary mb-0 header-title">
-                Weerapat Products
+              <ShoppingBag className="text-primary" size={36} />
+              <h1 className="fw-bold text-primary mb-0">
+                Weerapat Shop
               </h1>
             </div>
             <div className="d-flex justify-content-center mt-4 mb-5">
-              <UserCard
-                user={{
-                  name: "คุณวีรภัทร",
-                  email: "user@weerapat.dev",
-                  membershipLevel: "Premium Member",
-                  orders: 42,
-                  lifetimeSpend: 15750,
-                  profileImage: 'https://i.pinimg.com/736x/06/6d/9e/066d9e44c37d6650c98daee777c7330e.jpg',
-                }}
+              <UserCard 
+                 user={{ name: "คุณวีรภัทร", email: "weerapat@dev.com", membershipLevel: "Owner", orders: 3, lifetimeSpend: 5000, profileImage: 'https://i.pinimg.com/736x/06/6d/9e/066d9e44c37d6650c98daee777c7330e.jpg' }}
               />
             </div>
           </div>
-
-          <div
-            className="d-flex flex-wrap gap-3 justify-content-center mb-5"
-            style={{
-              opacity: isHeaderVisible ? 1 : 0,
-              transform: isHeaderVisible ? "translateY(0)" : "translateY(20px)",
-              transition: "all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s",
-            }}
-          >
-            {categories.map((category, index) => (
+          
+          <div className="d-flex flex-wrap gap-2 justify-content-center mb-5">
+            {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`btn category-btn ${
+                className={`btn ${
                   selectedCategory === category
                     ? "btn-primary active"
                     : "btn-outline-secondary"
-                } px-4 py-2`}
-                style={{
-                  borderRadius: "2rem",
-                  transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                }}
+                } px-3 py-1`}
+                style={{ borderRadius: "2rem" }}
               >
                 {category}
               </button>
@@ -377,7 +314,7 @@ const App = () => {
               <div
                 key={product.id}
                 className="col-12 col-sm-6 col-lg-4"
-                style={{ maxWidth: "400px" }}
+                style={{ maxWidth: "350px" }}
               >
                 <ProductCard
                   product={product}
@@ -389,13 +326,10 @@ const App = () => {
           </div>
 
           {cart.length > 0 && (
-            <div
-              className="position-fixed bottom-0 end-0 m-4 cart-badge"
-              style={{ zIndex: 1000 }}
-            >
+            <div className="position-fixed bottom-0 end-0 m-4" style={{ zIndex: 1000 }}>
               <button className="btn btn-primary rounded-circle p-3 shadow-lg position-relative">
                 <ShoppingCart size={24} />
-                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count">
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                   {cart.length}
                 </span>
               </button>
@@ -403,10 +337,7 @@ const App = () => {
           )}
 
           {showNotification && lastAddedProduct && (
-            <div
-              className="position-fixed top-0 end-0 m-4 notification-toast"
-              style={{ zIndex: 1050 }}
-            >
+            <div className="position-fixed top-0 end-0 m-4" style={{ zIndex: 1050 }}>
               <div className="toast show bg-success text-white" role="alert">
                 <div className="toast-body d-flex align-items-center gap-3">
                   <ShoppingCart size={20} />
@@ -419,11 +350,8 @@ const App = () => {
             </div>
           )}
 
-          <div className="text-center text-white mt-5 pt-4 border-top border-secondary footer-section">
+          <div className="text-center text-white mt-5 pt-4 border-top border-secondary">
             <p className="mb-0">Happy Coding! 🚀</p>
-            <p className="small text-white mt-2">
-              © 2025 Product Shop. All rights reserved.
-            </p>
           </div>
         </div>
       </div>
